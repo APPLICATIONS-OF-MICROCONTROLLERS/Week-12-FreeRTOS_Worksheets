@@ -470,10 +470,16 @@ void update_state_display(eTaskState current_state)
 ## คำถามสำหรับวิเคราะห์
 
 1. Task อยู่ใน Running state เมื่อไหร่บ้าง?
+- Task จะอยู่ใน Running state เมื่อ scheduler เลือกให้มันเป็น task ที่กำลังใช้งาน CPU อยู่ในขณะนั้น โดยทั่วไปคือ task ที่มี priority สูงสุดในบรรดา task ที่พร้อมทำงาน (Ready)
 2. ความแตกต่างระหว่าง Ready และ Blocked state คืออะไร?
+- Ready state: Task พร้อมจะทำงาน แต่ยังไม่ได้ถูกเลือกให้รัน เพราะมี task อื่นที่ priority สูงกว่ากำลังรันอยู่
+- Blocked state: Task กำลังรอเหตุการณ์บางอย่าง เช่น การหน่วงเวลา (vTaskDelay()), รอ semaphore, หรือรอ queue
 3. การใช้ vTaskDelay() ทำให้ task อยู่ใน state ใด?
+- เมื่อเรียก vTaskDelay() task จะถูกย้ายไปอยู่ใน Blocked state เป็นเวลาที่กำหนด และจะกลับมาเป็น Ready เมื่อเวลานั้นครบ
 4. การ Suspend task ต่างจาก Block อย่างไร?
+- การ Suspend จะหยุด task ไว้อย่างไม่มีกำหนดจนกว่าจะถูก Resume กลับมา ส่วน Block จะหยุดชั่วคราวตามเงื่อนไข เช่น หมดเวลาหรือมีสัญญาณจาก resource ที่รออยู่
 5. Task ที่ถูก Delete จะกลับมาได้หรือไม่?
+- ไม่ได้ครับ — เมื่อ task ถูกลบด้วย vTaskDelete() หน่วยความจำและ stack ของ task นั้นจะถูกคืนให้ระบบ และจะไม่สามารถกลับมาทำงานได้อีก เว้นแต่จะสร้างใหม่ด้วย xTaskCreate()
 
 ## ผลการทดลองที่คาดหวัง
 

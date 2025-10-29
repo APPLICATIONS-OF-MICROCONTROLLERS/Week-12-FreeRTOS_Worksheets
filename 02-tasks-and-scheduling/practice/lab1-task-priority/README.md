@@ -366,10 +366,17 @@ xTaskCreatePinnedToCore(low_priority_task, "LowPrio", 3072, NULL, 1, NULL, 1);  
 ## คำถามสำหรับวิเคราะห์
 
 1. Priority ไหนทำงานมากที่สุด? เพราะอะไร?
+- Priority สูงสุด เพราะ Scheduler ให้ CPU กับ task ที่ priority สูงก่อนเสมอ
 2. เกิด Priority Inversion หรือไม่? จะแก้ไขได้อย่างไร?
+- เกิดเมื่อ task สูงต้องรอ task ต่ำที่ถือ resource
+- แก้ด้วย Priority Inheritance
 3. Tasks ที่มี priority เดียวกันทำงานอย่างไร?
+- สลับกันทำงานแบบ Round-Robin
 4. การเปลี่ยน Priority แบบ dynamic ส่งผลอย่างไร?
+- เปลี่ยนลำดับการทำงานของ CPU ทันที
 5. CPU utilization ของแต่ละ priority เป็นอย่างไร?
+- สูงสุดใช้ CPU มากสุด
+- ต่ำสุดทำงานเมื่อสูงกว่าทั้งหมดว่าง
 
 ## ผลการทดลองที่คาดหวัง
 
@@ -383,10 +390,16 @@ xTaskCreatePinnedToCore(low_priority_task, "LowPrio", 3072, NULL, 1, NULL, 1);  
 
 การทดลองนี้แสดงให้เห็นถึง:
 1. **Priority-based Scheduling** - Task priority สูงจะทำงานก่อน
+- Task ที่มี priority สูงสุด จะได้ CPU ทำงานมากที่สุด เพราะ FreeRTOS จะเลือกให้ task ที่มี priority สูงกว่าถูกสลับขึ้นมาทำงานก่อนเสมอ (preemptive scheduling)
 2. **Preemptive Nature** - RTOS จะขัดจังหวะ task ที่ priority ต่ำกว่า
+- Priority inversion สามารถเกิดขึ้นได้ เมื่อ task ที่มี priority ต่ำถือ resource ที่ task ที่มี priority สูงต้องใช้ ทำให้ task สูงต้องรอ
+- วิธีแก้คือใช้ Priority Inheritance ซึ่งระบบจะเพิ่ม priority ของ task ที่ถือ resource ให้เท่ากับ task ที่รอ เพื่อป้องกันการค้าง
 3. **Round-Robin** - Tasks ที่ priority เท่ากันจะสลับกันทำงาน
+- Tasks ที่มี priority เท่ากันจะถูกสลับกันทำงานแบบ Round-Robin คือแบ่งเวลา (time slice) ให้แต่ละ task ทำงานทีละช่วงสั้น ๆ สลับไปมาอย่างเท่าเทียม
 4. **Priority Inversion** - ปัญหาที่อาจเกิดขึ้นและต้องระวัง
+- การเปลี่ยน priority ระหว่างรัน (dynamic) จะทำให้ระบบสลับลำดับการทำงานใหม่ทันที Task ที่ถูกเพิ่ม priority อาจแย่ง CPU จาก task เดิม ส่วนการลด priority จะทำให้ task นั้นถูกรันน้อยลง
 5. **Dynamic Priority** - สามารถเปลี่ยน priority ระหว่างทำงานได้
+- Task ที่มี priority สูงกว่า จะใช้ CPU มากกว่า เพราะจะถูกเลือกให้ทำงานก่อน ส่วน task priority ต่ำจะทำงานได้เฉพาะเมื่อไม่มี task ที่สูงกว่ารันอยู่
 
 **Key Takeaways:**
 - ออกแบบ priority อย่างรอบคอบ

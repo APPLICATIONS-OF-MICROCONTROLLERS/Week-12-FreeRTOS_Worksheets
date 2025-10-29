@@ -430,17 +430,26 @@ vTaskDelay(pdMS_TO_TICKS(500)); // ส่งทุก 0.5 วินาที
 
 ### คำถามสำหรับการทดลอง
 1. Processor Task รู้ได้อย่างไรว่าข้อมูลมาจาก Queue ไหน?
+- Task จะรู้ได้จาก Queue Handle ที่ใช้เรียกฟังก์ชันรับข้อมูล เช่น xQueueReceive(queueHandle, &data, timeout)
+- Queue แต่ละอันมี ตัวระบุเฉพาะ (handle)
+- เมื่อ task รับข้อมูลจาก queue ใด → ข้อมูลและ queue source จะถูกระบุชัดเจน
 2. เมื่อหลาย Queue มีข้อมูลพร้อมกัน เลือกประมวลผลอันไหนก่อน?
+- หากใช้ Queue Sets (FreeRTOS) → Task สามารถรอ event จากหลาย queue พร้อมกัน
+- เมื่อหลาย queue พร้อมกัน Queue Set จะเลือก queue ใด queue หนึ่งที่พร้อม (โดยไม่มีลำดับ priority ภายใน queue set)
+- Task จะรู้ queue ที่พร้อมผ่าน xQueueSelectFromSet() และประมวลผลจาก queue นั้น
 3. Queue Sets ช่วยประหยัด CPU อย่างไร?
+- ถ้าไม่มี Queue Set → Task ต้อง poll (ตรวจสอบ) หลาย queue ทีละอัน → เสียเวลา CPU
+- Queue Set → Task สามารถ รอ event จากหลาย queue พร้อมกัน แบบ blocking
+- เมื่อ queue ไหนพร้อม → Task ตื่นขึ้นทันที → ลด idle CPU cycles และ busy waiting
 
 ## 📋 สรุปผลการทดลอง
 
 ### สิ่งที่เรียนรู้:
-- [ ] การใช้งาน Queue Sets
-- [ ] Event-driven Programming
-- [ ] การจัดการ Multiple Input Sources
-- [ ] การ Multiplex ข้อมูลจากหลาย Queue
-- [ ] การประหยัด CPU ในการรอข้อมูล
+- [✓] การใช้งาน Queue Sets
+- [✓] Event-driven Programming
+- [✓] การจัดการ Multiple Input Sources
+- [✓] การ Multiplex ข้อมูลจากหลาย Queue
+- [✓] การประหยัด CPU ในการรอข้อมูล
 
 ### APIs ที่ใช้:
 - `xQueueCreateSet()` - สร้าง Queue Set

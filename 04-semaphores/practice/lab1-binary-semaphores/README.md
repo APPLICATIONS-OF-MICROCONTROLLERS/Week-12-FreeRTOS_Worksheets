@@ -330,17 +330,20 @@ if (xSemaphoreTake(xBinarySemaphore, pdMS_TO_TICKS(3000)) == pdTRUE) {
 
 ### คำถามสำหรับการทดลоง
 1. เมื่อ give semaphore หลายครั้งติดต่อกัน จะเกิดอะไรขึ้น?
+- Binary Semaphore จะไม่สะสมค่าเกิน 1 ส่วน Counting Semaphore จะสะสมค่าได้
 2. ISR สามารถใช้ `xSemaphoreGive` หรือต้องใช้ `xSemaphoreGiveFromISR`?
+- ISR ต้องใช้ xSemaphoreGiveFromISR() เพื่อความปลอดภัยและ scheduler ทำงานถูกต้อง
 3. Binary Semaphore แตกต่างจาก Queue อย่างไร?
-
+- Binary Semaphore = ใช้สัญญาณแจ้ง event
+- Queue = ใช้ส่งข้อมูลพร้อม payload
 ## 📋 สรุปผลการทดลอง
 
 ### สิ่งที่เรียนรู้:
-- [ ] หลักการทำงานของ Binary Semaphore
-- [ ] การใช้ Semaphore สำหรับ Task Synchronization
-- [ ] การสื่สารระหว่าง ISR และ Task
-- [ ] การใช้ Timer interrupt กับ Semaphore
-- [ ] การจัดการ Button interrupt
+- [✓] หลักการทำงานของ Binary Semaphore
+- [✓] การใช้ Semaphore สำหรับ Task Synchronization
+- [✓] การสื่สารระหว่าง ISR และ Task
+- [✓] การใช้ Timer interrupt กับ Semaphore
+- [✓] การจัดการ Button interrupt
 
 ### APIs ที่ใช้:
 - `xSemaphoreCreateBinary()` - สร้าง Binary Semaphore

@@ -405,14 +405,17 @@ void app_main(void) {
 
 ### คำถามสำหรับการทดลอง
 1. เมื่อ Producers มากกว่า Resources จะเกิดอะไรขึ้น?
+- ระบบจะทำงานแบบรอคิว (blocking) จน Resource พร้อม task บางตัวต้องรอ
 2. Load Generator มีผลต่อ Success Rate อย่างไร?
+- Load มาก Success Rate ลด, Load ต่ำ Success Rate สูง
 3. Counting Semaphore จัดการ Resource Pool อย่างไร?
+- Counting Semaphore = ตัวนับ resource รับ/คืน resource ได้หลายตัว, ป้องกัน race condition
 
 ## 📋 สรุปผลการทดลอง
 
 ### สิ่งที่เรียนรู้:
-- [ ] หลักการทำงานของ Counting Semaphore
-- [ ] การจัดการ Resource Pool
+- [✓] หลักการทำงานของ Counting Semaphore
+- [✓] การจัดการ Resource Pool
 - [ ] Load Balancing และ Resource Contention
 - [ ] Performance Monitoring และ Statistics
 - [ ] Rate Limiting Applications

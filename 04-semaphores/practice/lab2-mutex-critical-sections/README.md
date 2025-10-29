@@ -389,13 +389,22 @@ xTaskCreate(low_priority_task, "LowPri", 3072, NULL, 5, NULL);   // เพิ่
 
 ### คำถามสำหรับการทดลอง
 1. เมื่อไม่ใช้ Mutex จะเกิด data corruption หรือไม่?
+- ถ้ามี หลาย task เข้าถึง shared resource พร้อมกัน เช่นตัวแปรเดียวกันหรือ hardware peripheral
+- และไม่มี mechanism ป้องกันการเข้าถึงพร้อมกัน → เกิด data corruption หรือ race condition ได้
+- ตัวอย่าง: Task A กำลังเขียนค่าในตัวแปร Task B กำลังอ่านค่าพร้อมกัน → ข้อมูลอาจไม่ถูกต้อง
 2. Priority Inheritance ทำงานอย่างไร?
+- เกิดขึ้นเมื่อ task priority สูงรอ resource ที่ถูก task priority ต่ำถืออยู่
+- ระบบจะ ยก priority ของ task ต่ำขึ้นชั่วคราว ให้เท่ากับ task สูงสุดที่รอ resource
+- เมื่อ task ต่ำ ปล่อย resource → priority ของมันจะลดกลับตามเดิม
+- ช่วยลดปัญหา Priority Inversion
 3. Task priority มีผลต่อการเข้าถึง shared resource อย่างไร?
+- Priority สูง → เข้าถึง resource ได้เร็วกว่า แต่ต้องระวัง resource ถูก task ต่ำถืออยู่
+- Priority ต่ำ → อาจโดน preempted แต่ Mutex ช่วยป้องกัน corruption
 
 ## 📋 สรุปผลการทดลอง
 
 ### สิ่งที่เรียนรู้:
-- [ ] หลักการทำงานของ Mutex
+- [✓] หลักการทำงานของ Mutex
 - [ ] การป้องกัน Race Condition
 - [ ] Priority Inheritance Mechanism
 - [ ] การตรวจจับ Data Corruption
